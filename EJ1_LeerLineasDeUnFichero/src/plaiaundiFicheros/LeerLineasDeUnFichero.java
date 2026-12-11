@@ -5,7 +5,6 @@ import java.io.*;
 public class LeerLineasDeUnFichero {
 
 	public static void main(String[] args) throws IOException {
-		// TODO Auto-generated method stub
 
 		File fCorreos = new File("correos.txt.txt");
 		BufferedReader bfCorreos = new BufferedReader(new FileReader(fCorreos));
