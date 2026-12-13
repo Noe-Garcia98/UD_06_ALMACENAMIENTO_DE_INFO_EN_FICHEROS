@@ -52,143 +52,143 @@ public class AlmacenarUnFichero {
 				cantidad = entrada;
 				if (cantidad <= 0 ) {
 					System.out.println("Introduce un número entero mayor que 0");
-			} else {
-				System.out.println("¡Nº de correos registrado correctamente!");
-				System.out.println("Total cantidad de correos: " + cantidad);
-				
-					System.out.println("=================");
-					System.out.println("REGISTRO DE DATOS");
-					System.out.println("=================");
+				} else {
+					System.out.println("¡Nº de correos registrado correctamente!");
+					System.out.println("Total cantidad de correos: " + cantidad);
 					
-					do {
-						
-						System.out.println("Correo " + (numCorreo + 1));
-						
-						// INTRODUCCION DE LA FECHA DEL CORREO
-						
-						fechaCorreo = null;
+						System.out.println("=================");
+						System.out.println("REGISTRO DE DATOS");
+						System.out.println("=================");
 						
 						do {
-							System.out.println("Introduce la fecha del correo en este formato: YYYY-MM-DD");
-							try {
-								String entrada2 = sc.nextLine(); // primero recogemos la fecha como texto
-								fechaCorreo = LocalDate.parse(entrada2, formatoFecha); // la pasamos a fecha
-								System.out.println("Fecha introducida correctamente!");
-								break;
-							} catch (DateTimeParseException e) {
-								System.out.println("Formato de fecha incorrecto. Debe tener este formato: YYYY-MM-DD.");
-							}
 							
-						} while (true);
+							System.out.println("Correo " + (numCorreo + 1));
 							
-						// INTRODUCCION DE LA HORA
+							// INTRODUCCION DE LA FECHA DEL CORREO
+							
+							fechaCorreo = null;
+							
+							do {
+								System.out.println("Introduce la fecha del correo en este formato: YYYY-MM-DD");
+								try {
+									String entrada2 = sc.nextLine(); // primero recogemos la fecha como texto
+									fechaCorreo = LocalDate.parse(entrada2, formatoFecha); // la pasamos a fecha
+									System.out.println("Fecha introducida correctamente!");
+									break;
+								} catch (DateTimeParseException e) {
+									System.out.println("Formato de fecha incorrecto. Debe tener este formato: YYYY-MM-DD.");
+								}
 								
-						horaCorreo = null;
-						
-						do {
-							System.out.println("Introduce la hora en este formato: HH:MM");
-							try {
-								String entrada3 = sc.nextLine();
-								horaCorreo = LocalTime.parse(entrada3, formatoHora);
-								System.out.println("Hora introducida correctamente!");
-								break;
+							} while (true);
+								
+							// INTRODUCCION DE LA HORA
+									
+							horaCorreo = null;
 							
-							} catch (DateTimeParseException e) {
-								System.out.println("Formato de la hora incorrecto. Debe tener este formato: HH:MM.");
-							}
-						} while (true);
-										
-						// REMITENTE
-										
-						do {
-							System.out.println("Introduce el remitente");
-							String entrada4 = sc.nextLine();
-							if (entrada4.isBlank()) {
-								System.out.println("El remitente no puede estar en blanco");
-							} else {
-								remitente = entrada4;
-								System.out.println("Remitente introducido correctamente!");
-								break;
-							}
-						} while (true);
-										
-						// DESTINATARIO
-										 
-						do {
-							System.out.println("Introduce el destinatario");
-							String entrada5 = sc.nextLine();
-								if (entrada5.isBlank()) {
-									System.out.println("El destinatario no puede estar en blanco");
-								} else {
-									destinatario = entrada5;
-									System.out.println("Destinatario introducido correctamente!");
-									break;	
+							do {
+								System.out.println("Introduce la hora en este formato: HH:MM");
+								try {
+									String entrada3 = sc.nextLine();
+									horaCorreo = LocalTime.parse(entrada3, formatoHora);
+									System.out.println("Hora introducida correctamente!");
+									break;
+								
+								} catch (DateTimeParseException e) {
+									System.out.println("Formato de la hora incorrecto. Debe tener este formato: HH:MM.");
 								}
-						} while (true);
+							} while (true);
+											
+							// REMITENTE
+											
+							do {
+								System.out.println("Introduce el remitente");
+								String entrada4 = sc.nextLine();
+								if (entrada4.isBlank()) {
+									System.out.println("El remitente no puede estar en blanco");
+								} else {
+									remitente = entrada4;
+									System.out.println("Remitente introducido correctamente!");
+									break;
+								}
+							} while (true);
+											
+							// DESTINATARIO
 											 
-						// ASUNTO
+							do {
+								System.out.println("Introduce el destinatario");
+								String entrada5 = sc.nextLine();
+									if (entrada5.isBlank()) {
+										System.out.println("El destinatario no puede estar en blanco");
+									} else {
+										destinatario = entrada5;
+										System.out.println("Destinatario introducido correctamente!");
+										break;	
+									}
+							} while (true);
 												 
-						do {
-							System.out.println("Introduce el asunto");
-							String entrada6 = sc.nextLine();
-								if (entrada6.isBlank()) {
-									System.out.println("El asunto no puede estar en blanco");
-								} else {
-									asunto = entrada6;
-									System.out.println("Asunto introducido correctamente!");
-									break;
-								}
-						} while (true);
-										
-						// CONTENIDO
-										 
-						do {
-							System.out.println("Introduce el contenido");
-							String entrada7 = sc.nextLine();
-								if (entrada7.isBlank()) {
-									System.out.println("El contenido no puede estar en blanco");
-								} else {
-									contenido = entrada7;
-									System.out.println("Contenido introducido correctamente!");
-									break;
-								}
-						} while (true);
-						
-						// ASTERISCOS
-						
-						System.out.println("******************");
-						
-
-						// ESCRIBIR LOS DATOS EN EL FICHERO
-
-						bw.write("Fecha: " + fechaCorreo.format(formatoFecha));
-						bw.newLine();
-
-						bw.write("Hora: " + horaCorreo.format(formatoHora));
-						bw.newLine();
-
-						bw.write("para:" + destinatario);
-						bw.newLine();
-
-						bw.write("de:" + remitente);
-						bw.newLine();
-
-						bw.write("asunto:" + asunto);
-						bw.newLine();
-
-						bw.write("contenido:" + contenido);
-						bw.newLine();
-
-						bw.write("******************");
-						bw.newLine();
-
-						
-						numCorreo++;
-						
-					} while (numCorreo < cantidad);
-				registro = true;
-				break;
-			}
+							// ASUNTO
+													 
+							do {
+								System.out.println("Introduce el asunto");
+								String entrada6 = sc.nextLine();
+									if (entrada6.isBlank()) {
+										System.out.println("El asunto no puede estar en blanco");
+									} else {
+										asunto = entrada6;
+										System.out.println("Asunto introducido correctamente!");
+										break;
+									}
+							} while (true);
+											
+							// CONTENIDO
+											 
+							do {
+								System.out.println("Introduce el contenido");
+								String entrada7 = sc.nextLine();
+									if (entrada7.isBlank()) {
+										System.out.println("El contenido no puede estar en blanco");
+									} else {
+										contenido = entrada7;
+										System.out.println("Contenido introducido correctamente!");
+										break;
+									}
+							} while (true);
+							
+							// ASTERISCOS
+							
+							System.out.println("******************");
+							
+	
+							// ESCRIBIR LOS DATOS EN EL FICHERO
+	
+							bw.write("Fecha: " + fechaCorreo.format(formatoFecha));
+							bw.newLine();
+	
+							bw.write("Hora: " + horaCorreo.format(formatoHora));
+							bw.newLine();
+	
+							bw.write("para:" + destinatario);
+							bw.newLine();
+	
+							bw.write("de:" + remitente);
+							bw.newLine();
+	
+							bw.write("asunto:" + asunto);
+							bw.newLine();
+	
+							bw.write("contenido:" + contenido);
+							bw.newLine();
+	
+							bw.write("******************");
+							bw.newLine();
+	
+							
+							numCorreo++;
+							
+						} while (numCorreo < cantidad);
+					registro = true;
+					break;
+				}
 			} 
 			catch (InputMismatchException e ) {
 				System.out.println("Debes introducir un número entero.");
