@@ -42,7 +42,7 @@ public class AlmacenarUnFichero {
 		System.out.println("Indica numero de correos a registrar");
 		
 		try (BufferedWriter bw = new BufferedWriter(
-		        new FileWriter("correos2.txt", true))) {
+		        new FileWriter("correos2.txt"))) {
 			
 			do {
 				// CANTIDAD DE CORREOS A REGISTRAR

@@ -1,0 +1,21 @@
+Fecha: 2025-12-03
+Hora: 23:04
+para:Vic
+de:Noe
+asunto:Hola
+contenido:Holi caracoli
+******************
+Fecha: 2023-03-24
+Hora: 22:30
+para:Noe
+de:Marcos
+asunto:Loviu
+contenido:Te quiero mucho
+******************
+Fecha: 2026-12-13
+Hora: 17:47
+para:Eclipse
+de:Noe
+asunto:Ejercicio 3 prueba
+contenido:Vuelto a ejecutar por segunda vez
+******************
