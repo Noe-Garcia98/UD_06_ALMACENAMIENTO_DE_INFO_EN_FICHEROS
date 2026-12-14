@@ -47,6 +47,8 @@ public class Prueba {
 		    pw.print(" ");
 		}
 		
+		filewriter.append("Nombre: ").append("Carlos").append("\n");
+		
 		filewriter.close();
 	}
 
